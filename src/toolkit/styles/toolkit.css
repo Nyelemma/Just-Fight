@@ -1,0 +1,90 @@
+/*
+ * Toolkit design-token contract + global helpers. Import AFTER `@import "tailwindcss";`.
+ * Components only use these semantic tokens, so re-theming a site = editing this @theme block
+ * (or overriding the variables in your own CSS). Never hard-code brand colours in components.
+ */
+@theme {
+  --color-canvas: #f4f1ea;       /* page background */
+  --color-surface: #ebe6db;      /* cards, panels */
+  --color-ink: #141412;          /* primary text */
+  --color-subtle: #6b675e;       /* secondary text */
+  --color-line: #d9d3c5;         /* hairlines, borders */
+  --color-accent: #c8502a;       /* brand accent */
+  --color-accent-ink: #fff8f0;   /* text on accent */
+
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+}
+
+:root {
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: var(--radius-card);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Container with fluid side gutters. */
+@utility container-x {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Fluid display sizes: clamp(min, preferred, max). */
+@utility text-display-xl { font-size: clamp(3.25rem, 11vw, 11rem); line-height: 0.9; letter-spacing: -0.04em; }
+@utility text-display-lg { font-size: clamp(2.5rem, 7vw, 6.5rem); line-height: 0.95; letter-spacing: -0.03em; }
+@utility text-display-md { font-size: clamp(2rem, 4.5vw, 4rem); line-height: 1; letter-spacing: -0.02em; }
+
+/* Prevent flash of un-animated text for elements GSAP will reveal (see SplitReveal).
+   `tk-js` is added by a tiny inline script in <head>, so no-JS users always see content. */
+@media (prefers-reduced-motion: no-preference) {
+  html.tk-js [data-tk-hide] { visibility: hidden; }
+}
+
+/* Hide the native cursor only while CustomCursor is active (fine pointer, motion OK). */
+html.tk-cursor, html.tk-cursor * { cursor: none !important; }
+
+@keyframes tk-marquee-x { to { transform: translateX(calc(-100% - var(--gap))); } }
+@keyframes tk-marquee-y { to { transform: translateY(calc(-100% - var(--gap))); } }
+@keyframes tk-aurora {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(4%, -3%, 0) rotate(8deg) scale(1.1); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+
+/* Inverted (dark) section: swaps canvas/ink for everything inside, so every component
+   "just works" on a dark band. Usage: <section className="tk-invert">…</section> */
+.tk-invert {
+  --_canvas: var(--color-canvas);
+  --_ink: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-canvas);
+}
+.tk-invert > * {
+  --color-canvas: var(--_ink);
+  --color-ink: var(--_canvas);
+  --color-surface: color-mix(in oklab, var(--_canvas) 5%, var(--_ink));
+  --color-subtle: color-mix(in oklab, var(--_canvas) 62%, var(--_ink));
+  --color-line: color-mix(in oklab, var(--_canvas) 16%, var(--_ink));
+}

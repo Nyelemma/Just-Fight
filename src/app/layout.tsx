@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow, Oswald } from "next/font/google";
+import Script from "next/script";
 
 import "./globals.css";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -63,7 +64,10 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`dark ${oswald.variable} ${barlow.variable} h-full scroll-smooth`}>
+    <html lang="en" suppressHydrationWarning className={`dark ${oswald.variable} ${barlow.variable} h-full scroll-smooth`}>
+      <head>
+        <Script id="tk-js" strategy="beforeInteractive">{`document.documentElement.classList.add("tk-js")`}</Script>
+      </head>
       <body className={`${barlow.className} min-h-full flex flex-col bg-background text-foreground`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <SiteHeader />

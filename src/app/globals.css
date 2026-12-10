@@ -119,3 +119,21 @@
     linear-gradient(#0a0a0aeb, #0a0a0ae0),
     radial-gradient(circle at 20% 0, #7a30122e, #0000 42%);
 }
+
+/* Toolkit effects (src/toolkit). The site keeps its own theme, so toolkit.css isn't imported;
+   only its tokens (mapped to Just Fight's palette) and the no-flash rule are needed here. */
+@theme inline {
+  --color-canvas: var(--background);
+  --color-surface: var(--card);
+  --color-ink: var(--foreground);
+  --color-subtle: var(--muted-foreground);
+  --color-line: var(--border);
+  --color-accent: var(--primary);
+  --color-accent-ink: var(--primary-foreground);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.tk-js [data-tk-hide] {
+    visibility: hidden;
+  }
+}
