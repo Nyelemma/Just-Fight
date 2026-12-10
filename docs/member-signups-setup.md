@@ -44,7 +44,7 @@ The live Stripe account is connected through Supabase's `create-checkout` functi
 
 1. In Stripe, go to **Developers → API keys**. Create a restricted key with **write** access to *Checkout Sessions*, then add it to Vercel as `STRIPE_SECRET_KEY`.
 2. In Stripe, go to **Developers → Webhooks → Add endpoint**:
-   - URL: `https://<site domain>/api/stripe/webhook`
+   - URL: `https://justfight.co.uk/api/stripe/webhook`
    - Event: `checkout.session.completed`
 3. Copy the endpoint's signing secret (`whsec_…`) into Vercel as `STRIPE_WEBHOOK_SECRET`. Then redeploy.
 
