@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+@custom-variant data-closed {
+  &:where([data-state="closed"]),
+  &:where([data-closed]:not([data-closed="false"])) {
+    @slot;
+  }
+}
+@custom-variant data-checked {
+  &:where([data-state="checked"]),
+  &:where([data-checked]:not([data-checked="false"])) {
+    @slot;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-barlow), "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-oswald), "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root,
+.dark {
+  --background: #0a0a0a;
+  --foreground: #f3eee6;
+  --card: #14100a;
+  --card-foreground: #f3eee6;
+  --popover: #16120c;
+  --popover-foreground: #f3eee6;
+  --primary: #dc2626;
+  --primary-foreground: #fff7f7;
+  --secondary: #3a2414;
+  --secondary-foreground: #f3eee6;
+  --muted: #1a1612;
+  --muted-foreground: #a39a8c;
+  --accent: #c6973b;
+  --accent-foreground: #140f08;
+  --destructive: #ef4444;
+  --border: #c6973b29;
+  --input: #c6973b2e;
+  --ring: #dc2626;
+  --gold: #c6973b;
+  --gold-foreground: #140f08;
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+      radial-gradient(1200px 600px at 50% -10%, #dc262614, #0000 55%),
+      radial-gradient(900px 500px at 100% 20%, #c6973b0d, #0000 45%);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: 0.04em;
+    text-wrap: balance;
+  }
+}
+
+@utility gold-rule {
+  background: linear-gradient(90deg, #dc2626, #c6973b);
+  width: 4rem;
+  height: 2px;
+}
+
+@utility metal-card {
+  background: linear-gradient(#18120ceb, #0c0a08f5);
+  border: 1px solid #c6973b29;
+  box-shadow: inset 0 1px #ffffff08;
+}
+
+@utility rust-panel {
+  background:
+    linear-gradient(#0a0a0aeb, #0a0a0ae0),
+    radial-gradient(circle at 20% 0, #7a30122e, #0000 42%);
+}
